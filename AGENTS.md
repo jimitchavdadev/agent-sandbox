@@ -16,3 +16,4 @@ When opening this repository in a new session:
 - `kernel-security`
 - `linux-kernel-architecture`
 - `parse-dont-validate`
+- `e2e-testing-patterns`
