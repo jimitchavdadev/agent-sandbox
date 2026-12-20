@@ -17,3 +17,4 @@ When opening this repository in a new session:
 - `linux-kernel-architecture`
 - `parse-dont-validate`
 - `e2e-testing-patterns`
+- `technical-writing`
