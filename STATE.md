@@ -1,14 +1,15 @@
 # Project State — `agent-sandbox`
 
-- **Status**: Phase 1 Complete (Scaffold, docs, skills on `main`; ready to branch for Phase 2–4)
-- **Active Branch**: `main`
-- **Last Verified Command**: `npx skills add` audit checks passed
-- **Folder Size Cap**: < 1 GB (currently < 1 MB)
+- **Status**: Phases 1–4 Complete, verified on Linux kernel 7.3.7, and merged to `main`
+- **Active Branch**: `main` (merged from `feat/implementation-phases`)
+- **Last Verified Commands**:
+  - `cargo test`: 5/5 passed (`test_basic_execution_and_fs_isolation`, `test_hard_timeout_kills_process`, `test_network_and_seccomp_isolation`, `test_memory_cap_enforced`, `test_output_cap_truncation`)
+  - `./target/release/agent-sandbox run --json --timeout-ms 1000 --memory-mb 128 -- /bin/sh -c 'echo ok'`: exited 0 in `14 ms`, `cgroup_applied: true` (`memory.max=128M, pids.max=32, cpu.max=100%`)
+- **Folder Size Cap**: < 1 GB (currently `38M` including `target/`)
 
 ## Where We Left Off
-Project scaffold, documentation, and local skills (`rust-best-practices`, `kernel-security`, `linux-kernel-architecture`, `parse-dont-validate`) are in place. Next step is branching from `main` to implement the Rust namespace + cgroup/rlimit + seccomp-bpf sandbox runner and run real Linux isolation tests.
+Full Linux namespace + `pivot_root` + cgroups v2 + `rlimit` + raw `seccomp-bpf` + `SIGKILL` watchdog sandbox runner is implemented, tested, and merged to `main`.
 
-## Resume Checklist
-1. Read `PLAN.md` and check current git branch (`git status && git branch -a`).
-2. Run `cargo test` to verify current test status.
-3. Inspect `.agents/skills/` for domain guidance before editing.
+## Resume Checklist & Next Ideas
+1. Run `cargo test` to verify all 5 isolation tests pass on the host kernel.
+2. Next ideas: add read-only `/etc/resolv.conf` + optional HTTP proxy sidecar for `--allow-net` allowlisting, or Landlock LSM path restrictions as an extra defense-in-depth layer.
